@@ -17,83 +17,83 @@ Il est également possible d’utiliser les modules à travers une API basée su
 Cela présente deux avantages: on peut utiliser les modules à l’intérieur des balises _script_ et on peut charger des modules de manière conditionnelle.
 
 # Code ES5 avec une syntaxe CommonJS
+```javascript
+//------ math.js ------
 
-`//------ math.js ------`
+var sqrt = Math.sqrt;
 
-`var sqrt = Math.sqrt;`
+function square(x) {
+   return x * x;
+}
 
-`function square(x) {`
-   `return x * x;`
-`}`
+function diag(x, y) {
+   return sqrt(square(x) + square(y));
+}
 
-`function diag(x, y) {`
-   `return sqrt(square(x) + square(y));`
-`}`
+function twice(x) {
+   return x + x;
+}
 
-`function twice(x) {`
-   `return x + x;`
-`}`
-
-`module.exports = {`
-   `sqrt: sqrt,`
-   `square: square,`
-   `diag: diag,`
-   `twice: twice`
-`};`
+module.exports = {
+   sqrt: sqrt,
+   square: square,
+   diag: diag,
+   twice: twice
+};
 
 
-`//------ main.js ------`
+//------ main.js ------
 
-`var square = require('math').square;`
+var square = require('math').square;
 
-`var diag = require('math').diag;`
+var diag = require('math').diag;
 
-`console.log(square(11)); // 121`
+console.log(square(11)); // 121
 
-`console.log(diag(4, 3)); // 5`
+console.log(diag(4, 3)); // 5
 
-`console.log(twice(4)); // 8`
-
+console.log(twice(4)); // 8
+```
 
 # Code ES6
+```javascript
+//------ math.js ------
+
+export const sqrt = Math.sqrt;
+
+export function square(x) {
+   return x * x;
+}
+
+export function diag(x, y) {
+   return sqrt(square(x) + square(y));
+}
+
+export function twice(x) {
+   return x + x;
+}
 
 
-`//------ math.js ------`
+//------ main.js avec export ------
 
-`export const sqrt = Math.sqrt;`
+import { square, diag } from 'math';
 
-`export function square(x) {`
-   `return x * x;`
-`}`
+console.log(square(11)); // 121
 
-`export function diag(x, y) {`
-   `return sqrt(square(x) + square(y));`
-`}`
+console.log(diag(4, 3)); // 5
 
-`export function twice(x) {`
-   `return x + x;`
-`}`
+console.log(twice(4)); // 8
 
 
-`//------ main.js avec export ------`
+/** Example avec l'API Javascript ES6 */
 
-`import { square, diag } from 'math';`
-
-`console.log(square(11)); // 121`
-
-`console.log(diag(4, 3)); // 5`
-
-`console.log(twice(4)); // 8`
-
-
-`/** Example avec l'API Javascript ES6 */`
-
-`if (condition) {`
-   `System.import('math')`
-       `.then(math => {`
-           `// Utilise le module 'math'`
-       `})`
-       `.catch(error => {`
-           `// Gestion de l'erreur`
-       `});`
-`}`
+if (condition) {
+   System.import('math')
+       .then(math => {
+           // Utilise le module 'math'
+       })
+       .catch(error => {
+           // Gestion de l'erreur
+       });
+}
+```
