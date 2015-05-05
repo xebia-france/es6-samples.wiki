@@ -14,11 +14,9 @@ La chose la plus importante à comprendre est que les modules ont deux composant
 
  
 Il est également possible d’utiliser les modules à travers une API basée sur les promesses (une autre nouveauté d’ES6).
-Cela présente deux avantages: on peut utiliser les modules à l’intérieur des balises <script> et on peut charger des modules de manière conditionnelle.
+Cela présente deux avantages: on peut utiliser les modules à l’intérieur des balises _script_ et on peut charger des modules de manière conditionnelle.
 
-# Code ES5
-
-`/** Modules ES5 avec une syntaxe CommonJS */`
+# Code ES5 avec une syntaxe CommonJS
 
 `//------ math.js ------`
 
@@ -58,3 +56,44 @@ Cela présente deux avantages: on peut utiliser les modules à l’intérieur de
 
 
 # Code ES6
+
+
+`//------ math.js ------`
+
+`export const sqrt = Math.sqrt;`
+
+`export function square(x) {`
+   `return x * x;`
+`}`
+
+`export function diag(x, y) {`
+   `return sqrt(square(x) + square(y));`
+`}`
+
+`export function twice(x) {`
+   `return x + x;`
+`}`
+
+
+`//------ main.js avec export ------`
+
+`import { square, diag } from 'math';`
+
+`console.log(square(11)); // 121`
+
+`console.log(diag(4, 3)); // 5`
+
+`console.log(twice(4)); // 8`
+
+
+`/** Example avec l'API Javascript ES6 */`
+
+`if (condition) {`
+   `System.import('math')`
+       `.then(math => {`
+           `// Utilise le module 'math'`
+       `})`
+       `.catch(error => {`
+           `// Gestion de l'erreur`
+       `});`
+`}`
