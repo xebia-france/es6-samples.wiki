@@ -36,14 +36,14 @@ for(let i = 0; i < tab.length; i++) {
 
 var obj = {"key1" : "value1", "key2" : "value2"};
 
-// Via la méthode keys
+// Via la méthode keys de Object
 Object.keys(obj).forEach(function (key) {
   console.log(obj[key]);
 });
 
 // Via l'instruction for...in
 for (let key in obj) {
-   console.log(obj[key]); // affiche "value1" et "value2"
+   console.log(obj[key]);
 }
 ```
 
