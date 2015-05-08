@@ -17,7 +17,7 @@ Exemple d'objet itérable :
 // ### Array ###
 let tab = ['x', 'e', 'b', 'i', 'a'];
 
-// Via la méthode forEarch des arrays
+// Via la méthode forEarch
 tab.forEach(function (value) {
 console.log(value);
 });
@@ -31,7 +31,7 @@ for(let i = 0; i < tab.length; i++) {
 
 // Les instructions suivantes (Object.keys et for...in) ne doivent être 
 // utilisées que sur des objets. Il est déconseillé de les utiliser pour 
-// les tableaux car la clé est considéré comme une chaine de caractère 
+// les tableaux car la clé est considérée comme une chaine de caractère 
 // et dans certains cas l’ordre n’est pas garanti.
 
 var obj = {"key1" : "value1", "key2" : "value2"};
