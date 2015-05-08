@@ -1,0 +1,51 @@
+# Explication
+L'instruction for...of permet de créer une boucle qui parcourt un objet itérable et qui permet d'exécuter une instruction pour la valeur de chaque élément. À la différence de for..in, for..of itère sur les valeurs et non pas sur les clés. Contrairement à la méthode forEach présente sur les tableaux, les instructions break, continue, and return fonctionnent avec for..of
+En standard, les types Array, Map, Set et String peuvent profiter de l’instruction for.. of. Les objets quant à eux ne bénéficient pas de cette capacité car ils ne sont pas itérables. Il est alors nécessaire d’implémenter la méthode @@iterator pour le rendre iterable et ainsi pouvoir utiliser le for...of. Pour cela l'objet (ou un des objets de sa chaîne de prototypes) doit avoir une propriété avec une clé Symbol.iterator.
+Exemple :
+```javascript
+{
+  name: "test",
+  [Symbol.iterator] : function() {
+    return { next: function() { return { value : 42, done : false}}};
+  }
+}
+```
+
+# Code ES5
+
+```javascript
+let tab = ['x', 'e', 'b', 'i', 'a'];
+
+// Via la méthode forEarch des arrays
+tab.forEach(function (value) {
+console.log(value);
+});
+
+// Via une boucle traditionnelle
+for(let i = 0; i < tab.length; i++) {
+  console.log(tab[i]);
+}
+
+// Via l'instruction for...in
+Les instructions suivantes (Object.keys et for..in) ne doivent être utilisées que sur des objets. Il est déconseillé de les utiliser pour les tableaux car la clé est considéré comme une chaine de caractère et dans certains cas l’ordre n’est pas garanti.
+
+var obj = {"key1" : "value1", "key2" : "value2"};
+
+// Via la méthode keys
+Object.keys(obj).forEach(function (key) {
+  console.log(obj[key]);
+});
+
+for (let key in obj) {
+   console.log(obj[key]); // affiche "value1" et "value2"
+}
+```
+
+# Code ES5
+
+```javascript
+let tab = ['x', 'e', 'b', 'i', 'a'];
+for (let value of tab) {
+   console.log(value); // affiche "x", "e", “b", "i", "a"
+}
+```
