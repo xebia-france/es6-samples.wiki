@@ -29,7 +29,10 @@ for(let i = 0; i < tab.length; i++) {
 
 // ### Objet ###
 
-//Les instructions suivantes (Object.keys et for...in) ne doivent être utilisées que sur des objets. Il est déconseillé de les utiliser pour les tableaux car la clé est considéré comme une chaine de caractère et dans certains cas l’ordre n’est pas garanti.
+// Les instructions suivantes (Object.keys et for...in) ne doivent être 
+// utilisées que sur des objets. Il est déconseillé de les utiliser pour 
+// les tableaux car la clé est considéré comme une chaine de caractère 
+// et dans certains cas l’ordre n’est pas garanti.
 
 var obj = {"key1" : "value1", "key2" : "value2"};
 
