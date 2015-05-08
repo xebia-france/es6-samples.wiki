@@ -1,7 +1,7 @@
 # Explication
-L'instruction for...of permet de créer une boucle qui parcourt un objet itérable et qui permet d'exécuter une instruction pour la valeur de chaque élément. À la différence de for..in, for..of itère sur les valeurs et non pas sur les clés. Contrairement à la méthode forEach présente sur les tableaux, les instructions break, continue, and return fonctionnent avec for..of
+L'instruction for...of permet de créer une boucle qui parcourt un objet itérable et qui permet d'exécuter une instruction pour la valeur de chaque élément. À la différence de for..in, for..of itère sur les valeurs et non pas sur les clés. Contrairement à la méthode forEach présente sur les tableaux, les instructions break, continue, and return fonctionnent avec for..of.  
 En standard, les types Array, Map, Set et String peuvent profiter de l’instruction for.. of. Les objets quant à eux ne bénéficient pas de cette capacité car ils ne sont pas itérables. Il est alors nécessaire d’implémenter la méthode @@iterator pour le rendre iterable et ainsi pouvoir utiliser le for...of. Pour cela l'objet (ou un des objets de sa chaîne de prototypes) doit avoir une propriété avec une clé Symbol.iterator.  
-Exemple d'objet iterable :
+Exemple d'objet itérable :
 ```javascript
 {
   name: "test",
