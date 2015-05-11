@@ -1,0 +1,24 @@
+# Explication
+La compréhension de tableau (array comprehension) est un syntaxe permettant de créer rapidement un tableau à partir d'un autre. Elle fait penser à la syntaxe utilisée en mathématiques pour définir un nouvel ensemble à partir d'un autre et d'une condition sur les éléments : "Quel que soit x appartenant à E, tel que x etc.".
+```javascript
+[for (x of itérable) x]
+[for (x of itérable) if (condition) x]
+[for (x of itérable) for (y of itérable) x + y]```
+
+Cette fonctionnalité a été supprimée tardivement du brouillon de la norme ES 6 (alias ES 2015), et est prévue pour ES 7.
+
+# Code ES 5 / ES 2015
+
+# Code ES 7
+```javascript
+var années = [ 1900, 1902, 1904, 1996, 1998, 2000 ];
+[for (année of années) if(année/400 == parseInt(année/400) || (année%4 == 0 && année%100 != 0)) année + " est bissextile" ]```
+
+# Code ES 5
+```javascript
+var années = [ 1900, 1902, 1904, 1996, 1998, 2000 ];
+années.filter(function(année){
+  return année/400 == parseInt(année/400) || (année%4 == 0 && année%100 != 0);
+}).map(function(année){
+  return année + " est bissextile";
+})```
