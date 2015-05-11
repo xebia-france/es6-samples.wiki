@@ -3,6 +3,7 @@
 Le mot réservé `class` introduit une manière standardisée de définir un objet de “type” class, instantiable, qui encapsule ses membres et ses méthodes et permet l’héritage à d’autres objets. C’est un sucre syntaxique car l’héritage reste prototypal et dynamique, mais son utilisation rend le code plus déclaratif et encourage l’interopérabilité. Il existe deux formes pour définir une class, la déclaration et l’expression, la deuxième permet d'omettre le nom de la class. À contrario de la définition de fonction, elle n’est pas “hoisté”. `constructor` spécifie la fonction constructeur et les membres. Les méthodes n’ont pas besoin du mot clé `function`. Il est possible d’utiliser `static` pour définir une méthode de class. Une class fille peut hériter d’une autre grâce à l’utilisation d’`extends`. Il faudra alors utiliser `super()` dans son constructeur pour faire appel au constructeur parent (avant tout appel à `this`). Il est possible d’exécuter une méthode parente par `super.methode()`. Les autres formes d’héritage et de polymorphisme permises par le langage restent cependant utilisables.
 
 #ES5
+```javascript
 	function LanguageSpec (name, majorVersion) {
 		this.name = name;
 		this.majorVersion = majorVersion || 0;
@@ -36,6 +37,7 @@ Le mot réservé `class` introduit une manière standardisée de définir un obj
 
 
 #ES 6 / 2015
+```javascript
 	class LanguageSpec {
 	    constructor (name, majorVersion = 0) {
 		    this.name = name;
