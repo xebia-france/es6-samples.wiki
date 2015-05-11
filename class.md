@@ -61,7 +61,7 @@ Le mot réservé `class` introduit une manière standardisée de définir un obj
 	   	    return `${super.getName()} - ${this.getFullVersion()}`;
 	    }
 	    getFullVersion() {
-	   	    return `${this.majorVersion - ${this.customVersion}`;
+	   	    return `${this.majorVersion} - ${this.customVersion}`;
 	    }
 	}
 	var t = new ECMA(6, "2015 Rev 38 Final Draft");
