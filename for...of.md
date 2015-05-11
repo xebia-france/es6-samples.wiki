@@ -16,7 +16,7 @@ Exemple d'objet itérable :
 # Code ES5
 
 ```javascript
-// ### Array ###
+
 var tab = ['x', 'e', 'b', 'i', 'a'];
 
 // Via la méthode forEach
