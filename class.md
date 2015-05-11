@@ -31,8 +31,8 @@ Le mot réservé `class` introduit une manière standardisée de définir un obj
 	 	return this.majorVersion + " - " + this.customVersion;
 	};
 	
-	var t = new ECMA(6, "2015 Rev 38 Final Draft");
-	t.getFullRelease(); // ECMA-262 - 6 - 2015 Rev 38 Final Draft
+	var es6 = new ECMA(6, "2015 Rev 38 Final Draft");
+	es6.getFullRelease(); // ECMA-262 - 6 - 2015 Rev 38 Final Draft
 
 
 #ES 6 / 2015
@@ -45,7 +45,7 @@ Le mot réservé `class` introduit une manière standardisée de définir un obj
 	        return this.name;
 	    }
 	    getFullRelease() {
-	  	    return `${this.getName()} - `${this.getFullVersion()}`;
+	  	    return `${this.getName()} - ${this.getFullVersion()}`;
 	    }
 	    getFullVersion() {
 	  	    return this.majorVersion;
@@ -64,6 +64,8 @@ Le mot réservé `class` introduit une manière standardisée de définir un obj
 	   	    return `${this.majorVersion} - ${this.customVersion}`;
 	    }
 	}
-	var t = new ECMA(6, "2015 Rev 38 Final Draft");
-	t.getFullRelease(); // ECMA-262 - 6 - 2015 Rev 38 Final Draft
+	const es6 = new ECMA(6, "2015 Rev 38 Final Draft");
+	es6.getFullRelease(); // ECMA-262 - 6 - 2015 Rev 38 Final Draft
+        es6.getName(); // ECMA-262
+        const js = LanguageSpec(); // TypeError: Classes can’t be function-called
 
