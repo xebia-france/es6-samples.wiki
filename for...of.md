@@ -4,9 +4,11 @@ En standard, les types Array, Map, Set et String peuvent profiter de l’instruc
 Exemple d'objet itérable :
 ```javascript
 {
-  name: "test",
+  ...
+  properties
+  ...
   [Symbol.iterator] : function() {
-    return { next: function() { return { value : 42, done : false}}};
+    return { next: function() { return { value : <VALEUR>, done : <true|false>}}};
   }
 }
 ```
