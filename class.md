@@ -66,6 +66,6 @@ Le mot réservé `class` introduit une manière standardisée de définir un obj
 	}
 	const es6 = new ECMA(6, "2015 Rev 38 Final Draft");
 	es6.getFullRelease(); // ECMA-262 - 6 - 2015 Rev 38 Final Draft
-        es6.getName(); // ECMA-262
-        const js = LanguageSpec(); // TypeError: Classes can’t be function-called
+	es6.getName(); // ECMA-262
+	const js = LanguageSpec(); // TypeError: Classes can’t be function-called
 
