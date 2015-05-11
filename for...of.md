@@ -19,7 +19,7 @@ let tab = ['x', 'e', 'b', 'i', 'a'];
 
 // Via la méthode forEach
 tab.forEach(function (value) {
-console.log(value);
+  console.log(value);
 });
 
 // Via une boucle traditionnelle
