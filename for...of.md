@@ -17,7 +17,7 @@ Exemple d'objet itérable :
 // ### Array ###
 let tab = ['x', 'e', 'b', 'i', 'a'];
 
-// Via la méthode forEarch
+// Via la méthode forEach
 tab.forEach(function (value) {
 console.log(value);
 });
