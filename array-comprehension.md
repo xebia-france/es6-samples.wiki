@@ -10,13 +10,14 @@ Cette fonctionnalité a été supprimée tardivement du brouillon de la norme ES
 
 # Code ES 5 / ES 2015
 
-# Code ES 7
 ```javascript
-var années = [ 1900, 1902, 1904, 1996, 1998, 2000 ];
-[for (année of années) if(année/400 == parseInt(année/400) || (année%4 == 0 && année%100 != 0)) année + " est bissextile" ]
+var nums = [ 1, 2, 12, 15, 16, 27, 32, 57, 64 ];
+nums.filter(function(n){
+  return n % 2 == 0;
+}).map(function(n){
+  return n.toString(16);
+})
 ```
-
-# Code ES 5
 ```javascript
 var années = [ 1900, 1902, 1904, 1996, 1998, 2000 ];
 années.filter(function(année){
@@ -25,3 +26,15 @@ années.filter(function(année){
   return année + " est bissextile";
 })
 ```
+
+# Code ES 7
+
+```javascript
+var nums = [ 1, 2, 12, 15, 16, 27, 32, 57, 64 ];
+[for (num of nums) if(num % 2 == 0) num.toString(16)]
+```
+```javascript
+var années = [ 1900, 1902, 1904, 1996, 1998, 2000 ];
+[for (année of années) if(année/400 == parseInt(année/400) || (année%4 == 0 && année%100 != 0)) année + " est bissextile" ]
+```
+
