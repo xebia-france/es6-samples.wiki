@@ -15,7 +15,7 @@ Exemple d'objet itérable :
 
 ```javascript
 // ### Array ###
-let tab = ['x', 'e', 'b', 'i', 'a'];
+var tab = ['x', 'e', 'b', 'i', 'a'];
 
 // Via la méthode forEach
 tab.forEach(function (value) {
@@ -23,7 +23,7 @@ tab.forEach(function (value) {
 });
 
 // Via une boucle traditionnelle
-for(let i = 0; i < tab.length; i++) {
+for(var i = 0; i < tab.length; i++) {
   console.log(tab[i]);
 }
 
@@ -42,7 +42,7 @@ Object.keys(obj).forEach(function (key) {
 });
 
 // Via l'instruction for...in
-for (let key in obj) {
+for (var key in obj) {
    console.log(obj[key]);
 }
 ```
