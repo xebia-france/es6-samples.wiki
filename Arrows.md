@@ -38,7 +38,7 @@ bestOfWeb.sayHello(); // Welcome angularjs ! Welcome backbonejs ! ...
 # Explications
 
 Les fonctions fléchées (ou _arrows_) ont deux avantages. Elles permettent d'avoir une syntaxe plus courte et de lier la valeur `this` de façon lexicale. 
-En ES5, chaque fonction définissait son propre `this` suivant son appel : 
+En ES5, chaque fonction définissait la valeur `this` suivant son appel : 
 ```javascript
 function Meetup() {
 	'use strict';
@@ -54,14 +54,14 @@ Meetup(); // this = undefined
 new Meetup(); // this = Meetup {}
 varMeetup.func(); // this = {myFunc: function};
 ```
-Ceci pouvait entraîner des confusions. Avec les _Arrows_, la valeur `this` est rattachée au contexte d’exécution comme montré dans l'exemple. Il faut donc rester vigilant au contexte d’exécution, comme par exemple : 
+Ceci pouvait entraîner des confusions. Avec les _Arrows_, la valeur `this` est rattachée au contexte d’exécution, comme montré dans l'exemple. Il faut donc rester vigilant au contexte d’exécution, comme par exemple : 
 ``` javascript
 var BestOfWeb = {
     sayHello(){
         Builder.sayHello(whichContext);
     },
     whichContext(){
-        console.log(this); // this = Builder et non BestOfWeb
+        console.log(this); // this = Builder et non BestOfWeb !
     }
 }
 ```
