@@ -50,7 +50,7 @@ new Meetup(); // this = Meetup {}
 
 var varMeetup = {
     myFunc: function () {
-        console.log(this); this = {myFunc: function}
+        console.log(this); // this = {myFunc: function}
         ['backbonejs'].forEach(function (meetup) {
             'use strict';
             console.log(this); // this = undefined
