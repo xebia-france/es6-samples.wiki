@@ -45,19 +45,18 @@ function Meetup() {
     console.log(this);
 }
 
+Meetup(); // this = undefined
+new Meetup(); // this = Meetup {} 
+
 var varMeetup = {
     myFunc: function () {
-        console.log(this);
+        console.log(this); this = {myFunc: function}
         ['backbonejs'].forEach(function (meetup) {
             'use strict';
             console.log(this); // this = undefined
         });
     }
 }
-
-Meetup(); // this = undefined
-new Meetup(); // this = Meetup {}
-varMeetup.func(); // this = {myFunc: function};
 ```
 Ceci pouvait entraîner des confusions. Avec les _Arrows_, la valeur `this` est rattachée au contexte d’exécution, comme montré dans l'exemple. Il faut donc rester vigilant au contexte d’exécution, comme par exemple : 
 ``` javascript
