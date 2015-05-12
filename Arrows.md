@@ -3,7 +3,8 @@
 ```javascript
 var bestOfWeb = {
     greetings: 'Welcome ',
-    meetups: ['angularjs', 'backbonejs', 'webComponents', 'emberjs', 'nodejs', 'phoneGapCordova', 'd3js', 'parisjs'],
+    meetups: ['angularjs', 
+              'backbonejs', 'webComponents', 'emberjs', 'nodejs', 'phoneGapCordova', 'd3js', 'parisjs'],
     sayHello: function () {
         var self = this; // on déplace le contexte dans une variable
         this.meetups.forEach(function (meetup) {
