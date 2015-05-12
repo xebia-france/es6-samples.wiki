@@ -46,15 +46,13 @@ function Meetup() {
 }
 
 var varMeetup = {
-	name : 'backbone',
-	func : function () {
-		console.log(this);
-	}
+	myFunc : function () {
+		console.log(this);}
 }
 
 Meetup(); // this = undefined
 var meetup = new Meetup(); // this = Meetup {}
-varMeetup.func(); // this = {name: 'backbone', func: function};
+varMeetup.func(); // this = {myFunc: function};
 ```
 Ceci pouvait entrainer des confusions. Avec les Arrows, la valeur this est rattaché au contexte d'éxecution comme montré dans l'exemple. Il faut donc rester vigileant au contexte d'execution, comme par exemple : 
 Ces fonctions sont obligatoirement anonymes.
