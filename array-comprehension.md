@@ -5,6 +5,7 @@ La compréhension de tableau (array comprehension) est un syntaxe permettant de 
 [for (x of itérable) if (condition) x]
 [for (x of itérable) for (y of itérable) x + y]
 ```
+Cette syntaxe peut rendre plus lisible un enchaînement filter/map simple, comme le montrent les exemples.
 
 Cette fonctionnalité a été supprimée tardivement du brouillon de la norme ES 6 (alias ES 2015), et est prévue pour ES 7.
 
