@@ -41,13 +41,18 @@ Les fonctions fléchées (ou _arrows_) ont deux avantages. Elles permettent d'av
 En ES5, chaque fonction définissait la valeur `this` suivant son appel : 
 ```javascript
 function Meetup() {
-	'use strict';
-	console.log(this);
+    'use strict';
+    console.log(this);
 }
 
 var varMeetup = {
-	myFunc : function () {
-		console.log(this);}
+    myFunc: function () {
+        console.log(this);
+        ['backbonejs'].forEach(function (meetup) {
+            'use strict';
+            console.log(this); // this = undefined
+        });
+    }
 }
 
 Meetup(); // this = undefined
