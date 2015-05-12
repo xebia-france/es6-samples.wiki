@@ -68,5 +68,7 @@ var BestOfWeb = {
         console.log(this); // this = Builder et non BestOfWeb !
     }
 }
+
+BestOfWeb.sayHello();
 ```
 Ces fonctions sont obligatoirement anonymes.
