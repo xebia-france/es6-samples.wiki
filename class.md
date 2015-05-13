@@ -4,7 +4,7 @@ Le mot réservé `class` introduit une manière standardisée de définir un obj
 
 #ES5
 ```javascript
-	function LanguageSpec (name, majorVersion) {
+function LanguageSpec (name, majorVersion) {
     this.name = name;
     this.majorVersion = majorVersion || 0;
 }
@@ -19,10 +19,10 @@ LanguageSpec.prototype.getFullVersion = function getFullVersion() {
 };
 // exemple d'héritage
 function ECMA (majorVersion, customVersion) {
-    this.name = "ECMA-262";
+  this.name = "ECMA-262";
   LanguageSpec.call(this, this.name, majorVersion);
   this.customVersion = customVersion;
-    this.prototype = Object.create(LanguageSpec.prototype);
+  this.prototype = Object.create(LanguageSpec.prototype);
 }
 ECMA.prototype.constructor = ECMA;
 ECMA.prototype.getFullRelease = function getFullRelease() {
@@ -38,36 +38,36 @@ es6.getFullRelease(); // ECMA-262 - 6 - 2015 Rev 38 Final Draft
 
 #ES 6 / 2015
 ```javascript
-	class LanguageSpec {
-	    constructor (name, majorVersion = 0) {
-		    this.name = name;
-		    this.majorVersion = majorVersion;
-	    }
-	    getName() {
-	        return this.name;
-	    }
-	    getFullRelease() {
-	  	    return `${this.getName()} - ${this.getFullVersion()}`;
-	    }
-	    getFullVersion() {
-	  	    return this.majorVersion;
-	    }
-	}
-	// exemple d'héritage
-	class ECMA extends LanguageSpec {
-	    constructor (majorVersion, customVersion) {
-	        super("ECMA-262", majorVersion);
-	        this.customVersion = customVersion;
-	    }
-		getFullRelease() {
-	   	    return `${super.getName()} - ${this.getFullVersion()}`;
-	    }
-	    getFullVersion() {
-	   	    return `${this.majorVersion} - ${this.customVersion}`;
-	    }
-	}
-	const es6 = new ECMA(6, "2015 Rev 38 Final Draft");
-	es6.getFullRelease(); // ECMA-262 - 6 - 2015 Rev 38 Final Draft
-	es6.getName(); // ECMA-262
-	const js = LanguageSpec(); // TypeError: Classes can’t be function-called
+class LanguageSpec {
+  constructor (name, majorVersion = 0) {
+    this.name = name;
+    this.majorVersion = majorVersion;
+  }
+  getName() {
+    return this.name;
+  }
+  getFullRelease() {
+    return `${this.getName()} - ${this.getFullVersion()}`;
+  }
+  getFullVersion() {
+    return this.majorVersion;
+  }
+}
+// exemple d'héritage
+class ECMA extends LanguageSpec {
+  constructor (majorVersion, customVersion) {
+    super("ECMA-262", majorVersion);
+    this.customVersion = customVersion;
+  }
+  getFullRelease() {
+    return `${super.getName()} - ${this.getFullVersion()}`;
+  }
+  getFullVersion() {
+    return `${this.majorVersion} - ${this.customVersion}`;
+  } 
+}
+const es6 = new ECMA(6, "2015 Rev 38 Final Draft");
+es6.getFullRelease(); // ECMA-262 - 6 - 2015 Rev 38 Final Draft
+es6.getName(); // ECMA-262
+const js = LanguageSpec(); // TypeError: Classes can’t be function-called
 ```
