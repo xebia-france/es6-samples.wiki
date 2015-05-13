@@ -5,35 +5,35 @@ Le mot réservé `class` introduit une manière standardisée de définir un obj
 #ES5
 ```javascript
 	function LanguageSpec (name, majorVersion) {
-		this.name = name;
-		this.majorVersion = majorVersion || 0;
-	}
-	LanguageSpec.prototype.getName = function getName() {
-	    return this.name;
-	}
-	LanguageSpec.prototype.getFullRelease = function getFullRelease() {
-		return this.getName() + " - " + this.getFullVersion();
-	};
-	LanguageSpec.prototype.getFullVersion = function getFullVersion() {
-		return this.majorVersion;
-	};
-	// exemple d'héritage
-	function ECMA (majorVersion, customVersion) {
-	    this.name = "ECMA-262";
-		LanguageSpec.call(this, this.name, majorVersion);
-		this.customVersion = customVersion;
-	    this.prototype = Object.create(LanguageSpec.prototype);
-	}
-	ECMA.prototype.constructor = ECMA;
-	ECMA.prototype.getFullRelease = function getFullRelease() {
-	 	return LanguageSpec.prototype.getName.call(this) + " - " + this.getFullVersion();
-	};
-	ECMA.prototype.getFullVersion = function getFullVersion() {
-	 	return this.majorVersion + " - " + this.customVersion;
-	};
-	
-	var es6 = new ECMA(6, "2015 Rev 38 Final Draft");
-	es6.getFullRelease(); // ECMA-262 - 6 - 2015 Rev 38 Final Draft
+    this.name = name;
+    this.majorVersion = majorVersion || 0;
+}
+LanguageSpec.prototype.getName = function getName() {
+    return this.name;
+}
+LanguageSpec.prototype.getFullRelease = function getFullRelease() {
+  return this.getName() + " - " + this.getFullVersion();
+};
+LanguageSpec.prototype.getFullVersion = function getFullVersion() {
+  return this.majorVersion;
+};
+// exemple d'héritage
+function ECMA (majorVersion, customVersion) {
+    this.name = "ECMA-262";
+  LanguageSpec.call(this, this.name, majorVersion);
+  this.customVersion = customVersion;
+    this.prototype = Object.create(LanguageSpec.prototype);
+}
+ECMA.prototype.constructor = ECMA;
+ECMA.prototype.getFullRelease = function getFullRelease() {
+  return LanguageSpec.prototype.getName.call(this) + " - " + this.getFullVersion();
+};
+ECMA.prototype.getFullVersion = function getFullVersion() {
+  return this.majorVersion + " - " + this.customVersion;
+};
+
+var es6 = new ECMA(6, "2015 Rev 38 Final Draft");
+es6.getFullRelease(); // ECMA-262 - 6 - 2015 Rev 38 Final Draft
 ```
 
 #ES 6 / 2015
