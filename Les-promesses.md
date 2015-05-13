@@ -1,6 +1,17 @@
 # ES05
-
 ```javascript
+var client = new Client();
+
+var cleanup = function (error) {
+    handleError(error);
+    client.close();
+}
+client.get('/book/bookId', function (book) {
+    client.get(book.contentURL, function (content) {
+        displayChapter(content);
+        client.close();
+    }, cleanup);
+}, cleanup);
 
 ```
 # ES06 / ES2015
