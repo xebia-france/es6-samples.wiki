@@ -29,7 +29,7 @@ client.get('/book/bookId)
         displayContent(content);
     }).catch(((error) => {
         handleError(error);
-    }).finally(() => {
+    }).finally(=> {
         client.close()
     });
 ```
