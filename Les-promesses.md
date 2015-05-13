@@ -21,7 +21,7 @@ client.get('/book/bookId', function (book) {
 ```javascript
 var client = new Client();
 
-client.get('/book/bookId)
+client.get('/book/bookId')
     .then((book) => {
         displayCover(book.coverUrl);
         return client.get(book.contentURL);
