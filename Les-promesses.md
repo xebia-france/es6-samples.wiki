@@ -46,12 +46,14 @@ Si cette approche fonctionne elle est loin de satisfaire toutes les attentes: le
 
 
 
-L'approche finalement préférée des développeurs est d'utiliser le pattern Promesse. On peut ainsi chaîner plusieurs traitements via la méthode **then()**, gérer les erreurs avec la méthode **catch()**
+L'approche finalement préférée des développeurs est d'utiliser le pattern Promesse. On peut ainsi chaîner plusieurs traitements via la méthode **then()**, gérer les erreurs avec les méthode **catch()** et **finally()**
 ```javascript
 client.get('/book/bookId').then(function(book) {
     doSomethingWith(book);
 }).catch(function(error) {
     handle(error);
+}).finally(function() {
+    client.close()
 });
 ```
 
