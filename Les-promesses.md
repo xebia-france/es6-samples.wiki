@@ -7,6 +7,8 @@ var cleanup = function (error) {
     client.close();
 }
 client.get('/book/bookId', function (book) {
+    displayCover(book.coverUrl);
+
     client.get(book.contentURL, function (content) {
         displayChapter(content);
         client.close();
@@ -17,6 +19,19 @@ client.get('/book/bookId', function (book) {
 # ES06 / ES2015
 
 ```javascript
+var client = new Client();
+
+client.get('/book/bookId)
+    .then((book) => {
+        displayCover(book.coverUrl);
+        return client.get(book.contentURL);
+    }).then((content) => {
+        displayContent(content);
+    }).catch(((error) => {
+        handleError(error);
+    }).finally(() => {
+        client.close()
+    });
 ```
 
 # Explications
