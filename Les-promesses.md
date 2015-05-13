@@ -31,6 +31,6 @@ client.get('/book/bookId').then(function(book) {
 
 
 
-En ECMAScript 5, il n'y a pas d'implémentation privilégiée des promesses: on peut citer deux implémentations : Q.js et BlueBird
+En ECMAScript 5, il n'y a pas d'implémentation privilégiée des promesses: on peut citer deux implémentations : Q.js et BlueBird.js ainsi que la spécification Promises A+ qui permet de standardiser ce pattern.
 
-En ECMAScript 6, l'API des promesses est standardisée
+En ECMAScript 6, l'API des promesses est fournie dans l'implémentation JavaScript via la classe Promise.
