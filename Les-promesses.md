@@ -14,7 +14,7 @@ JavaScript est par nature asynchrone: son implémentation est mono-threadée. Il
 
 La première approche choisie par les développeurs a été d'enregistrer des callbacks: 
 ```javascript
-client.get('/book/bookId', function(book) {...}, onError);
+client.get('/book/bookId', function(book) {...}, function(error) {});
 ```
 Si cette approche fonctionne elle est loin de satisfaire toutes les attentes: les callbacks ainsi enregistrées sont difficiles à chaîner et l'on peut se retrouver assez rapidement avec un code difficile à comprendre.
 
