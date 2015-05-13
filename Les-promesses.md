@@ -46,10 +46,13 @@ Si cette approche fonctionne elle est loin de satisfaire toutes les attentes: le
 
 
 
-L'approche finalement préférée des développeurs est d'utiliser le pattern Promesse. On peut ainsi chaîner plusieurs traitements via la méthode **then()**, gérer les erreurs avec les méthode **catch()** et **finally()**
+L'approche finalement préférée des développeurs est d'utiliser le pattern Promesse. Une promesse est un objet représentant une valeur qui sera disponible ou pas dans l'avenir. 
+On peut enregistrer un handler pour la valeur future via la méthode **then()**. On peut es appels à **then()** afin de renvoyer une promesse qui sera résolue plus tard. On peut gérer les erreurs avec les méthodes **catch()** et **finally()**
 ```javascript
 client.get('/book/bookId').then(function(book) {
-    doSomethingWith(book);
+    return client.get(book.contentURL);
+}).then(function(chapter) {
+    display(chapter);
 }).catch(function(error) {
     handle(error);
 }).finally(function() {
