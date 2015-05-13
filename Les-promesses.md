@@ -18,6 +18,7 @@ client.get('/book/bookId', function(book) {...}, function(error) {});
 ```
 Si cette approche fonctionne elle est loin de satisfaire toutes les attentes: les callbacks ainsi enregistrées sont difficiles à chaîner et l'on peut se retrouver assez rapidement avec un code difficile à comprendre.
 
+
 L'approche finalement préférée des développeurs est d'utiliser des promesses. On peut ainsi chaîner plusieurs traitements via la méthode **then()**, gérer les erreurs avec la méthode **catch()**
 ```javascript
 client.get('/book/bookId').then(function(book) {
@@ -26,7 +27,8 @@ client.get('/book/bookId').then(function(book) {
     handle(error);
 });
 ```
-En ECMAScript 5, il n'y a pas d'implémentation privilégiée des promesses: on peut citer deux implémentations : Q.js et BlueBird
 
+
+En ECMAScript 5, il n'y a pas d'implémentation privilégiée des promesses: on peut citer deux implémentations : Q.js et BlueBird
 
 En ECMAScript 6, l'API des promesses est standardisée
