@@ -16,3 +16,6 @@ La première approche choisie par les développeurs a été d'enregistrer des ca
 ```javascript
 client.get('/book/bookId', onSuccess, onError);
 ```
+Si cette approche fonctionne elle est loin de satisfaire toutes les attentes: les callbacks ainsi enregistrées sont difficiles à chaîner et l'on peut se retrouver assez rapidement avec un code difficile à comprendre.
+
+L'approche finalement préférée des développeurs est d'utiliser des promesses. En ECMAScript 5, il n'y a pas d'implémentation privilégiée des promesses: on peut citer deux implémentations : Q.js et BlueBird
