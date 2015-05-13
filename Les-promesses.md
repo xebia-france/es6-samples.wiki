@@ -46,8 +46,9 @@ Si cette approche fonctionne elle est loin de satisfaire toutes les attentes: le
 
 
 
-L'approche finalement préférée des développeurs est d'utiliser le pattern Promesse. Une promesse est un objet représentant une valeur qui sera disponible ou pas dans l'avenir. 
-On peut enregistrer un handler pour la valeur future via la méthode **then()**. On peut es appels à **then()** afin de renvoyer une promesse qui sera résolue plus tard. On peut gérer les erreurs avec les méthodes **catch()** et **finally()**
+L'approche finalement préférée des développeurs JavaScript est d'utiliser le pattern Promesse. 
+Une promesse est un objet représentant une valeur qui sera disponible ou pas dans l'avenir. 
+On peut enregistrer un handler pour la valeur future via la méthode **then()**. On peut chaîner les appels à **then()** afin de renvoyer une promesse qui sera résolue plus tard. On peut gérer les erreurs avec les méthodes **catch()** et **finally()**
 ```javascript
 client.get('/book/bookId').then(function(book) {
     return client.get(book.contentURL);
@@ -62,6 +63,6 @@ client.get('/book/bookId').then(function(book) {
 
 
 
-En ECMAScript 5, il n'y a pas d'implémentation privilégiée des promesses: on peut citer deux implémentations : Q.js et BlueBird.js ainsi que la spécification Promises A+ qui permet de standardiser ce pattern.
+En ECMAScript 5, il n'y a pas d'implémentation fournie par le langage du pattern: on peut citer deux implémentations : Q.js et BlueBird.js ainsi que la spécification Promises A+ qui permet de standardiser ce pattern.
 
 En ECMAScript 6, l'API des promesses est fournie dans l'implémentation JavaScript via la classe Promise.
