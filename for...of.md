@@ -36,6 +36,6 @@ for(var i = 0; i < tab.length; i++) {
 ```javascript
 let tab = ['x', 'e', 'b', 'i', 'a'];
 for (let value of tab) {
-   console.log(value); // affiche "x", "e", “b", "i", "a"
+   console.log(value);
 }
 ```
