@@ -101,8 +101,8 @@ class ECMA extends LanguageSpec {
     return `${this.majorVersion} - ${this.customVersion}`;
   } 
 }
-const es6 = new ECMA(6, "2015 Rev 38 Final Draft");
+let es6 = new ECMA(6, "2015 Rev 38 Final Draft");
 es6.getFullRelease(); // ECMA-262 - 6 - 2015 Rev 38 Final Draft
 es6.getName(); // ECMA-262
-const js = LanguageSpec(); // TypeError: Classes can’t be function-called
+let js = LanguageSpec(); // TypeError: Classes can’t be function-called
 ```
