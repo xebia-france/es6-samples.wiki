@@ -22,15 +22,15 @@ Quelque soit le type de définition, à contrario de la définition de fonction,
   doThings() { // ... }
   static doStaticThings() { // ... }
 ```
-Une class fille peut hériter d’une autre grâce à l’utilisation d’`extends`. Il faudra alors utiliser `super()` dans son constructeur pour faire appel au constructeur parent (avant tout appel à `this`). Il est possible d’exécuter une méthode parente par `super.methode()`.
+Une class fille peut hériter d’une autre grâce à l’utilisation d’`extends`. Il faudra alors utiliser `super()` dans son constructeur pour faire appel au constructeur parent (avant tout appel à `this`). Il est possible d’exécuter une méthode parente par `super.methode()` ou de la surchargée en la redéfinissant.
 ```javascript
 class MyNewClass extends MyClass {
   constructor(prop, otherProp) {
     super(prop);
     this.otherProp = otherProp;
   }
-  doNewThings() {
-    //...
+  doThings() {
+    //...do other things
     super.doThings();
   }
 }
