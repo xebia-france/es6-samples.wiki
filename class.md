@@ -1,6 +1,40 @@
 #Explications
 
-Le mot réservé `class` introduit une manière standardisée de définir un objet de “type” class, instantiable, qui encapsule ses membres et ses méthodes et permet l’héritage à d’autres objets. C’est un sucre syntaxique car l’héritage reste prototypal et dynamique, mais son utilisation rend le code plus déclaratif et encourage l’interopérabilité. Il existe deux formes pour définir une class, la déclaration et l’expression, la deuxième permet d'omettre le nom de la class. À contrario de la définition de fonction, elle n’est pas “hoisté”. `constructor` spécifie la fonction constructeur et les membres. Les méthodes n’ont pas besoin du mot clé `function`. Il est possible d’utiliser `static` pour définir une méthode de class. Une class fille peut hériter d’une autre grâce à l’utilisation d’`extends`. Il faudra alors utiliser `super()` dans son constructeur pour faire appel au constructeur parent (avant tout appel à `this`). Il est possible d’exécuter une méthode parente par `super.methode()`. Les autres formes d’héritage et de polymorphisme permises par le langage restent cependant utilisables.
+Le mot réservé `class` introduit une manière standardisée de définir un objet de “type” class, instantiable, qui encapsule ses membres et ses méthodes et permet l’héritage à d’autres objets. C’est un sucre syntaxique car l’héritage reste prototypal et dynamique, mais son utilisation rend le code plus déclaratif et encourage l’interopérabilité.
+
+Il existe deux formes pour définir une class :
+**La déclaration :**
+```javascript
+class MyClass { }
+``` 
+**L’expression**, qui permet d'omettre le nom de la class en assignant une expression de class anonyme ou non: 
+```javascript
+const MyClass = class { }
+// ou
+const MyOtherClass = class ThisClass { }
+``` 
+Quelque soit le type de définition, à contrario de la définition de fonction, elle n’est pas “hoistée” (hoisted) et une erreur sera retournée si une instantiation est tentée avant la définition. `constructor` spécifie la fonction... constructeur et les membres. Les méthodes n’ont pas besoin du mot clé `function`. Il est possible d’utiliser `static` pour définir une méthode de class :
+```javascript
+  constructor(prop) {
+    this.prop = prop;
+  }
+  doThings() { //...}
+  static doStaticThings() { //... }
+```
+Une class fille peut hériter d’une autre grâce à l’utilisation d’`extends`. Il faudra alors utiliser `super()` dans son constructeur pour faire appel au constructeur parent (avant tout appel à `this`). Il est possible d’exécuter une méthode parente par `super.methode()`.
+```javascript
+class MyNewClass extends MyClass {
+  constructor(prop, otherProp) {
+    super(prop);
+    this.otherProp = otherProp;
+  }
+  doNewThings() {
+    //...
+    super.doThings();
+  }
+}
+```
+Les autres formes d’héritage et de polymorphisme permises par le langage restent cependant utilisables si le use case le nécessite.
 
 #ES5
 ```javascript
