@@ -3,6 +3,7 @@
 Le mot réservé `class` introduit une manière standardisée de définir un objet de “type” class, instantiable, qui encapsule ses membres et ses méthodes et permet l’héritage à d’autres objets. C’est un sucre syntaxique car l’héritage reste prototypal et dynamique, mais son utilisation rend le code plus déclaratif et encourage l’interopérabilité.
 
 Il existe deux formes pour définir une class :
+
 **La déclaration :**
 ```javascript
 class MyClass { }
