@@ -12,15 +12,15 @@ class MyClass { }
 ```javascript
 const MyClass = class { }
 // ou
-const MyOtherClass = class ThisClass { }
+const OtherClass = class Other { }
 ``` 
 Quelque soit le type de définition, à contrario de la définition de fonction, elle n’est pas “hoistée” (hoisted) et une erreur sera retournée si une instantiation est tentée avant la définition. `constructor` spécifie la fonction... constructeur et les membres. Les méthodes n’ont pas besoin du mot clé `function`. Il est possible d’utiliser `static` pour définir une méthode de class :
 ```javascript
   constructor(prop) {
     this.prop = prop;
   }
-  doThings() { //...}
-  static doStaticThings() { //... }
+  doThings() { // ... }
+  static doStaticThings() { // ... }
 ```
 Une class fille peut hériter d’une autre grâce à l’utilisation d’`extends`. Il faudra alors utiliser `super()` dans son constructeur pour faire appel au constructeur parent (avant tout appel à `this`). Il est possible d’exécuter une méthode parente par `super.methode()`.
 ```javascript
