@@ -21,9 +21,9 @@ L'objet WeakSet permet de créer un ensemble d'objets uniques. Contrairement à 
 // Map
 var map = {};
 map.a = 1;
-console.log('a' in map); // true
+console.log("a" in map); // true
 delete map.a;
-console.log('a' in map); // false
+console.log("a" in map); // false
 
 // Set
 var set = ["a", "b", "c"];
@@ -45,10 +45,10 @@ console.log(set.indexOf("a") !== -1); // false
 ```javascript
 // Map
 let map = new Map();
-map.set('a', 1);
-console.log(map.has('a')); // true
-map.delete('a');
-console.log(map.has('a')); // delete
+map.set("a", 1);
+console.log(map.has("a")); // true
+map.delete("a");
+console.log(map.has("a")); // delete
 
 // Set
 let set = new Set(["a", "b", "c"]);
